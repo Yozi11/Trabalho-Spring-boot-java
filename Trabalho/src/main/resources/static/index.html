@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Início - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Sistema de Controle de Estoque</h1>
+        <nav class="menu">
+            <a href="/index.html" class="ativo">Início</a>
+            <a href="/categorias.html">Categorias</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/movimentacoes.html">Movimentações</a>
+            <a href="/historico.html">Histórico</a>
+            <button class="btn-sair" onclick="sair()">Sair</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="caixa">
+            <h2>Bem-vindo, <span id="usuario-logado">...</span></h2>
+            <p>Escolha uma das opções abaixo para gerenciar o estoque da empresa.</p>
+
+            <div class="grid-atalhos">
+                <a href="/categorias.html" class="card-atalho">
+                    <h3>Categorias</h3>
+                    <p>Cadastrar, consultar, editar e excluir categorias de produtos.</p>
+                </a>
+                <a href="/produtos.html" class="card-atalho">
+                    <h3>Produtos</h3>
+                    <p>Gerenciar cadastro de produtos, preços e quantidades.</p>
+                </a>
+                <a href="/movimentacoes.html" class="card-atalho">
+                    <h3>Movimentações</h3>
+                    <p>Registrar entradas e saídas atualizando o saldo em estoque.</p>
+                </a>
+                <a href="/historico.html" class="card-atalho">
+                    <h3>Histórico</h3>
+                    <p>Consultar todas as operações realizadas com data e responsável.</p>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/comum.js"></script>
+    <script>
+        carregarNomeUsuario();
+    </script>
+</body>
+</html>

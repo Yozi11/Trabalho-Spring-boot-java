@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Movimentações - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Sistema de Controle de Estoque</h1>
+        <nav class="menu">
+            <a href="/index.html">Início</a>
+            <a href="/categorias.html">Categorias</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/movimentacoes.html" class="ativo">Movimentações</a>
+            <a href="/historico.html">Histórico</a>
+            <button class="btn-sair" onclick="sair()">Sair</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="mensagem" class="msg"></div>
+
+        <div class="caixa">
+            <h2>Registrar Entrada ou Saída</h2>
+            <form id="form-movimentacao">
+                <div class="form-linha">
+                    <div class="campo">
+                        <label for="produto">Produto *</label>
+                        <select id="produto" required></select>
+                    </div>
+                    <div class="campo">
+                        <label for="tipo">Tipo de operação *</label>
+                        <select id="tipo" required>
+                            <option value="ENTRADA">Entrada</option>
+                            <option value="SAIDA">Saída</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="quantidade">Quantidade *</label>
+                        <input type="number" id="quantidade" min="1" required>
+                    </div>
+                </div>
+                <div class="acoes-form">
+                    <button type="submit" class="btn btn-primario">Registrar Movimentação</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="caixa">
+            <h2>Saldo Atual dos Produtos</h2>
+            <div class="tabela-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Estoque Atual</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-saldo"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/comum.js"></script>
+    <script src="/js/movimentacoes.js"></script>
+</body>
+</html>

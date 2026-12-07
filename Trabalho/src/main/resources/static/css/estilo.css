@@ -1,0 +1,298 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background-color: #f3f5f7;
+    color: #222;
+    line-height: 1.5;
+}
+
+/* Barra superior */
+.topo {
+    background-color: #1e3a5f;
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.topo h1 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    color: #e6edf5;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    background-color: #2d5382;
+    color: #fff;
+}
+
+.btn-sair {
+    background-color: #b83232;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-sair:hover {
+    background-color: #962626;
+}
+
+/* Container principal */
+.container {
+    max-width: 1050px;
+    margin: 26px auto;
+    padding: 0 16px;
+}
+
+.caixa {
+    background-color: #fff;
+    border: 1px solid #d9dfe6;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.caixa h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    color: #1e3a5f;
+    border-bottom: 1px solid #eceff3;
+    padding-bottom: 8px;
+}
+
+/* Tela de Login / Cadastro */
+.tela-auth {
+    max-width: 400px;
+    margin: 70px auto;
+    padding: 0 16px;
+}
+
+.tela-auth h2 {
+    text-align: center;
+}
+
+.link-rodape {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.link-rodape a {
+    color: #1e3a5f;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Formularios */
+.form-linha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    padding: 8px 10px;
+    border: 1px solid #bcc6d1;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #fff;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #1e3a5f;
+}
+
+/* Botoes */
+.acoes-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-primario {
+    background-color: #1e3a5f;
+    color: #fff;
+}
+
+.btn-primario:hover {
+    background-color: #152b47;
+}
+
+.btn-secundario {
+    background-color: #6c7a89;
+    color: #fff;
+}
+
+.btn-editar {
+    background-color: #2b6cb0;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.btn-excluir {
+    background-color: #c53030;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+/* Barra de busca */
+.barra-busca {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.barra-busca input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #bcc6d1;
+    border-radius: 4px;
+}
+
+/* Tabelas */
+.tabela-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #e3e8ee;
+}
+
+th {
+    background-color: #eef2f6;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #fafbfc;
+}
+
+/* Mensagens */
+.msg {
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    display: none;
+}
+
+.msg.sucesso {
+    display: block;
+    background-color: #e6f4ea;
+    color: #1e6b34;
+    border: 1px solid #b7e1c1;
+}
+
+.msg.erro {
+    display: block;
+    background-color: #fce8e6;
+    color: #a51c1c;
+    border: 1px solid #f5c2c0;
+}
+
+/* Cards do menu inicial */
+.grid-atalhos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.card-atalho {
+    border: 1px solid #d9dfe6;
+    border-radius: 6px;
+    padding: 16px;
+    text-decoration: none;
+    color: #222;
+    background-color: #fafbfc;
+}
+
+.card-atalho:hover {
+    border-color: #1e3a5f;
+    background-color: #f0f4f8;
+}
+
+.card-atalho h3 {
+    color: #1e3a5f;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.card-atalho p {
+    font-size: 13px;
+    color: #555;
+}
+
+.tag-entrada {
+    color: #1e6b34;
+    font-weight: 600;
+}
+
+.tag-saida {
+    color: #a51c1c;
+    font-weight: 600;
+}

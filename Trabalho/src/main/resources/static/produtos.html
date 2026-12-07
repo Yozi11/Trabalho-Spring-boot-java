@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Produtos - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Sistema de Controle de Estoque</h1>
+        <nav class="menu">
+            <a href="/index.html">Início</a>
+            <a href="/categorias.html">Categorias</a>
+            <a href="/produtos.html" class="ativo">Produtos</a>
+            <a href="/movimentacoes.html">Movimentações</a>
+            <a href="/historico.html">Histórico</a>
+            <button class="btn-sair" onclick="sair()">Sair</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="mensagem" class="msg"></div>
+
+        <div class="caixa">
+            <h2 id="titulo-form">Novo Produto</h2>
+            <form id="form-produto">
+                <input type="hidden" id="produto-id">
+                <div class="form-linha">
+                    <div class="campo">
+                        <label for="nome">Nome *</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="campo">
+                        <label for="categoria">Categoria *</label>
+                        <select id="categoria" required></select>
+                    </div>
+                    <div class="campo">
+                        <label for="quantidade">Quantidade inicial *</label>
+                        <input type="number" id="quantidade" min="0" required>
+                    </div>
+                    <div class="campo">
+                        <label for="preco">Preço (R$) *</label>
+                        <input type="number" id="preco" step="0.01" min="0.01" required>
+                    </div>
+                </div>
+                <div class="acoes-form">
+                    <button type="submit" class="btn btn-primario">Salvar</button>
+                    <button type="button" class="btn btn-secundario" onclick="limparFormulario()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="caixa">
+            <h2>Produtos Cadastrados</h2>
+            <div class="barra-busca">
+                <input type="text" id="campo-busca" placeholder="Pesquisar produto pelo nome...">
+                <button class="btn btn-primario" onclick="carregarProdutos()">Pesquisar</button>
+            </div>
+            <div class="tabela-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nome</th>
+                            <th>Categoria</th>
+                            <th>Quantidade</th>
+                            <th>Preço</th>
+                            <th>Responsável</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-produtos"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/comum.js"></script>
+    <script src="/js/produtos.js"></script>
+</body>
+</html>

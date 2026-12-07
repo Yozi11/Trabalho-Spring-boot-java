@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Categorias - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Sistema de Controle de Estoque</h1>
+        <nav class="menu">
+            <a href="/index.html">Início</a>
+            <a href="/categorias.html" class="ativo">Categorias</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/movimentacoes.html">Movimentações</a>
+            <a href="/historico.html">Histórico</a>
+            <button class="btn-sair" onclick="sair()">Sair</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="mensagem" class="msg"></div>
+
+        <div class="caixa">
+            <h2 id="titulo-form">Nova Categoria</h2>
+            <form id="form-categoria">
+                <input type="hidden" id="categoria-id">
+                <div class="form-linha">
+                    <div class="campo">
+                        <label for="nome">Nome *</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="campo">
+                        <label for="descricao">Descrição</label>
+                        <input type="text" id="descricao">
+                    </div>
+                </div>
+                <div class="acoes-form">
+                    <button type="submit" class="btn btn-primario">Salvar</button>
+                    <button type="button" class="btn btn-secundario" onclick="limparFormulario()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="caixa">
+            <h2>Categorias Cadastradas</h2>
+            <div class="barra-busca">
+                <input type="text" id="campo-busca" placeholder="Pesquisar categoria pelo nome...">
+                <button class="btn btn-primario" onclick="carregarCategorias()">Pesquisar</button>
+            </div>
+            <div class="tabela-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-categorias"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/comum.js"></script>
+    <script src="/js/categorias.js"></script>
+</body>
+</html>

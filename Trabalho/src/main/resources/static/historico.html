@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico - Controle de Estoque</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+    <header class="topo">
+        <h1>Sistema de Controle de Estoque</h1>
+        <nav class="menu">
+            <a href="/index.html">Início</a>
+            <a href="/categorias.html">Categorias</a>
+            <a href="/produtos.html">Produtos</a>
+            <a href="/movimentacoes.html">Movimentações</a>
+            <a href="/historico.html" class="ativo">Histórico</a>
+            <button class="btn-sair" onclick="sair()">Sair</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="caixa">
+            <h2>Histórico de Movimentações</h2>
+            <div class="tabela-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Tipo</th>
+                            <th>Quantidade</th>
+                            <th>Data e Hora</th>
+                            <th>Responsável</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-historico"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/comum.js"></script>
+    <script>
+        async function carregarHistorico() {
+            const resp = await fetch("/api/movimentacoes");
+            const lista = await resp.json();
+            const tbody = document.getElementById("tabela-historico");
+            tbody.innerHTML = "";
+
+            if (lista.length === 0) {
+                tbody.innerHTML = "<tr><td colspan='6'>Nenhuma movimentação registrada até o momento.</td></tr>";
+                return;
+            }
+
+            lista.forEach(mov => {
+                const classeTipo = mov.tipo === "ENTRADA" ? "tag-entrada" : "tag-saida";
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${mov.id}</td>
+                    <td>${mov.produto ? mov.produto.nome : "-"}</td>
+                    <td class="${classeTipo}">${mov.tipo}</td>
+                    <td>${mov.quantidade}</td>
+                    <td>${formatarDataHora(mov.dataHora)}</td>
+                    <td>${mov.usuario ? mov.usuario.nome : "-"}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        carregarHistorico();
+    </script>
+</body>
+</html>
